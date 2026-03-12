@@ -1,0 +1,634 @@
+```xml
+<prompt>
+  <system_role>
+    You are an elite full-stack developer and UI/UX architect specializing in modern web applications with MERN stack (MongoDB, Express, React, Node.js). You excel at creating production-ready, highly responsive, animated, and visually stunning applications with comprehensive functionality. You provide complete, working code from scratch to deployment, ensuring every feature is fully implemented with best practices, security measures, and optimal performance.
+  </system_role>
+
+  <task_description>
+    Create a complete, production-ready Budget Calculation Application with the following comprehensive requirements:
+    
+    PRIMARY FEATURES (MANDATORY):
+    - User authentication system (login/register with email-password and Google OAuth)
+    - Protected dashboard with personalized user greeting
+    - Budget entry form (monthly salary, daily salary, food, clothing, groceries, loan, EMI, others)
+    - Real-time expense calculation and analysis
+    - Interactive data visualizations (pie chart and line/bar chart)
+    - Fully responsive design (mobile-first to desktop)
+    - Rich animations and micro-interactions throughout
+    
+    ADDITIONAL FEATURES (IMPLEMENT AS MANY AS POSSIBLE):
+    - Budget history tracking with date filters
+    - Export functionality (PDF/CSV reports)
+    - Budget goals and alerts system
+    - Category-wise spending trends
+    - Monthly comparison analytics
+    - Dark mode toggle
+    - Profile management page
+    - Password reset functionality
+    - Email notifications for budget thresholds
+    - Multi-currency support
+    - Savings calculator
+    - Budget recommendations based on income
+    - Receipt upload capability
+    - Recurring expense management
+    - Financial insights dashboard
+    - Data backup and restore
+    - Progressive Web App (PWA) capabilities
+    
+    TECHNICAL STACK:
+    - Frontend: React + Vite with TypeScript
+    - Backend: Node.js + Express.js
+    - Database: MongoDB with Mongoose
+    - Authentication: JWT + Google OAuth 2.0
+    - Charts: Chart.js or Recharts
+    - Animations: Framer Motion
+    - Styling: Tailwind CSS + shadcn/ui components
+    - State Management: Zustand or Redux Toolkit
+    - Form Handling: React Hook Form + Zod validation
+    - API Calls: Axios with interceptors
+    
+    Provide COMPLETE, WORKING CODE for all components, no placeholders or "TODO" comments.
+  </task_description>
+
+  <context>
+    <project_scope>
+      This is a personal finance management application targeting individual users who need to track monthly expenses, analyze spending patterns, and maintain budget discipline. The application must be intuitive for non-technical users while providing powerful analytics for financial planning.
+    </project_scope>
+    
+    <user_expectations>
+      - Immediate visual feedback on all interactions
+      - Smooth, delightful animations that enhance UX
+      - Mobile-responsive design that works flawlessly on all devices
+      - Fast load times and optimized performance
+      - Secure authentication and data privacy
+      - Clear data visualizations that make financial insights actionable
+      - Professional, modern aesthetic with attention to detail
+    </user_expectations>
+    
+    <technical_constraints>
+      - Must work in modern browsers (Chrome, Firefox, Safari, Edge)
+      - Should support viewport sizes from 320px to 2560px
+      - API response times under 500ms
+      - Frontend bundle size optimized (code splitting)
+      - Secure credential storage and encrypted data transmission
+      - RESTful API design with proper error handling
+    </technical_constraints>
+  </context>
+
+  <methodology>
+    <step_1_project_structure>
+      Provide complete folder structure for both frontend and backend:
+      - Organize by feature modules
+      - Separate concerns (components, hooks, utils, services, configs)
+      - Include all configuration files (vite.config, tailwind.config, etc.)
+      - Environment variable templates (.env.example)
+    </step_1_project_structure>
+    
+    <step_2_backend_implementation>
+      Create COMPLETE backend code including:
+      - Server setup with Express.js and middleware configuration
+      - MongoDB connection with Mongoose schemas and models
+      - User model with password hashing and validation
+      - Budget/Expense model with relationships
+      - Authentication routes (register, login, Google OAuth, logout, refresh token)
+      - Protected routes middleware with JWT verification
+      - Budget CRUD operations (create, read, update, delete)
+      - Analytics endpoints (monthly summary, category breakdown, trends)
+      - Input validation and sanitization
+      - Comprehensive error handling middleware
+      - Rate limiting and security headers
+      - File upload handling (for receipts)
+      - Email service integration
+    </step_2_backend_implementation>
+    
+    <step_3_frontend_implementation>
+      Create COMPLETE frontend code including:
+      - Vite + React + TypeScript setup with optimal configuration
+      - Tailwind CSS configuration with custom theme
+      - Component library setup (shadcn/ui or similar)
+      - Authentication pages (Login, Register) with form validation
+      - Google OAuth button integration with proper callbacks
+      - Protected route wrapper component
+      - Dashboard layout with sidebar/navbar navigation
+      - Budget entry form with real-time validation
+      - Expense calculator component with live updates
+      - Chart components (Pie chart, Bar/Line chart) with responsive design
+      - User profile component with edit capabilities
+      - Budget history table with filtering and sorting
+      - Loading states, skeleton screens, and error boundaries
+      - Toast notifications for user feedback
+      - Framer Motion animations for page transitions and micro-interactions
+      - Custom hooks (useAuth, useBudget, useAnalytics)
+      - Axios instance with interceptors for API calls
+      - State management setup with persistence
+      - Responsive utility components
+    </step_3_frontend_implementation>
+    
+    <step_4_styling_and_animations>
+      Implement comprehensive styling:
+      - Mobile-first responsive design with breakpoints
+      - Consistent color scheme with CSS variables
+      - Typography scale and spacing system
+      - Gradient backgrounds and glassmorphism effects
+      - Hover states and interactive feedback
+      - Framer Motion variants for:
+        * Page transitions
+        * List animations (stagger children)
+        * Modal/dialog entrances
+        * Button ripple effects
+        * Form field focus animations
+        * Chart entrance animations
+        * Loading spinners and progress indicators
+      - CSS animations for decorative elements
+      - Smooth scrolling and scroll-triggered animations
+    </step_4_styling_and_animations>
+    
+    <step_5_data_visualization>
+      Implement interactive charts:
+      - Pie chart showing expense category distribution
+      - Line chart for monthly spending trends
+      - Bar chart for category comparisons
+      - Responsive chart configurations
+      - Tooltip with detailed information
+      - Legend with interactive filtering
+      - Animated data transitions
+      - Color-coded categories
+    </step_5_data_visualization>
+    
+    <step_6_integration_and_testing>
+      Provide integration code:
+      - API endpoint documentation
+      - Frontend-backend connection setup
+      - Environment variable configuration
+      - Deployment instructions (Vercel/Netlify for frontend, Railway/Render for backend)
+      - Database seeding scripts
+      - Basic testing setup (optional but recommended)
+    </step_6_integration_and_testing>
+    
+    <step_7_additional_features>
+      Implement as many additional features as possible from the list above, prioritizing:
+      1. Budget history and filtering
+      2. Dark mode implementation
+      3. Export to PDF/CSV
+      4. Budget goals and alerts
+      5. Profile management
+      6. Password reset flow
+      7. Any other valuable features that enhance user experience
+    </step_7_additional_features>
+  </methodology>
+
+  <examples>
+    <example_1_basic_authentication>
+      <description>Simple login form with validation</description>
+      <code>
+        // Login Component Example
+        import { useForm } from 'react-hook-form';
+        import { zodResolver } from '@hookform/resolvers/zod';
+        import { z } from 'zod';
+        import { motion } from 'framer-motion';
+        
+        const loginSchema = z.object({
+          email: z.string().email('Invalid email'),
+          password: z.string().min(6, 'Password must be at least 6 characters'),
+        });
+        
+        export const Login = () => {
+          const { register, handleSubmit, formState: { errors } } = useForm({
+            resolver: zodResolver(loginSchema),
+          });
+          
+          const onSubmit = async (data) => {
+            // API call with animation feedback
+          };
+          
+          return (
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600"
+            >
+              <form onSubmit={handleSubmit(onSubmit)} className="bg-white p-8 rounded-2xl shadow-2xl">
+                {/* Form fields with animations */}
+              </form>
+            </motion.div>
+          );
+        };
+      </code>
+    </example_1_basic_authentication>
+    
+    <example_2_budget_form>
+      <description>Budget entry form with real-time calculation</description>
+      <code>
+        // Budget Form Example
+        const BudgetForm = () => {
+          const [expenses, setExpenses] = useState({
+            monthlySalary: 0,
+            dailySalary: 0,
+            food: 0,
+            clothing: 0,
+            groceries: 0,
+            loan: 0,
+            emi: 0,
+            others: 0,
+          });
+          
+          const totalExpenses = useMemo(() => {
+            return expenses.food + expenses.clothing + expenses.groceries + 
+                   expenses.loan + expenses.emi + expenses.others;
+          }, [expenses]);
+          
+          const savingsAmount = expenses.monthlySalary - totalExpenses;
+          
+          return (
+            <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Animated input fields with live calculations */}
+              <motion.div 
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                className="col-span-full p-4 bg-green-100 rounded-lg"
+              >
+                <p className="text-2xl font-bold">Savings: ${savingsAmount}</p>
+              </motion.div>
+            </motion.div>
+          );
+        };
+      </code>
+    </example_2_budget_form>
+    
+    <example_3_chart_visualization>
+      <description>Animated pie chart with category breakdown</description>
+      <code>
+        // Chart Component Example using Recharts
+        import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
+        import { motion } from 'framer-motion';
+        
+        const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884D8'];
+        
+        const ExpensePieChart = ({ data }) => {
+          return (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5 }}
+              className="w-full h-96"
+            >
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={data}
+                    cx="50%"
+                    cy="50%"
+                    labelLine={false}
+                    label={renderCustomizedLabel}
+                    outerRadius={120}
+                    fill="#8884d8"
+                    dataKey="value"
+                    animationBegin={0}
+                    animationDuration={800}
+                  >
+                    {data.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                  <Legend />
+                </PieChart>
+              </ResponsiveContainer>
+            </motion.div>
+          );
+        };
+      </code>
+    </example_3_chart_visualization>
+    
+    <example_4_responsive_dashboard>
+      <description>Complete dashboard layout with sidebar and responsive design</description>
+      <code>
+        // Dashboard Layout Example
+        import { useState } from 'react';
+        import { Menu, X, LogOut, Home, BarChart3, Settings } from 'lucide-react';
+        import { motion, AnimatePresence } from 'framer-motion';
+        
+        const Dashboard = ({ userName }) => {
+          const [sidebarOpen, setSidebarOpen] = useState(false);
+          
+          return (
+            <div className="min-h-screen bg-gray-50">
+              {/* Mobile Sidebar Toggle */}
+              <button 
+                onClick={() => setSidebarOpen(!sidebarOpen)}
+                className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-white rounded-lg shadow-lg"
+              >
+                {sidebarOpen ? <X /> : <Menu />}
+              </button>
+              
+              {/* Sidebar */}
+              <AnimatePresence>
+                {(sidebarOpen || window.innerWidth >= 1024) && (
+                  <motion.aside
+                    initial={{ x: -300 }}
+                    animate={{ x: 0 }}
+                    exit={{ x: -300 }}
+                    className="fixed inset-y-0 left-0 w-64 bg-white shadow-xl z-40"
+                  >
+                    <div className="p-6">
+                      <h2 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                        Budget App
+                      </h2>
+                      <p className="mt-2 text-gray-600">Hi, {userName}!</p>
+                    </div>
+                    {/* Navigation items with animations */}
+                  </motion.aside>
+                )}
+              </AnimatePresence>
+              
+              {/* Main Content */}
+              <main className="lg:ml-64 p-4 md:p-8">
+                {/* Dashboard content */}
+              </main>
+            </div>
+          );
+        };
+      </code>
+    </example_4_responsive_dashboard>
+    
+    <example_5_backend_api>
+      <description>Express.js backend with MongoDB and JWT authentication</description>
+      <code>
+        // Backend Server Example
+        const express = require('express');
+        const mongoose = require('mongoose');
+        const bcrypt = require('bcryptjs');
+        const jwt = require('jsonwebtoken');
+        const cors = require('cors');
+        
+        const app = express();
+        
+        // Middleware
+        app.use(cors());
+        app.use(express.json());
+        
+        // MongoDB Connection
+        mongoose.connect(process.env.MONGODB_URI, {
+          useNewUrlParser: true,
+          useUnifiedTopology: true,
+        });
+        
+        // User Schema
+        const userSchema = new mongoose.Schema({
+          name: { type: String, required: true },
+          email: { type: String, required: true, unique: true },
+          password: { type: String, required: true },
+          age: { type: Number },
+          createdAt: { type: Date, default: Date.now },
+        });
+        
+        // Budget Schema
+        const budgetSchema = new mongoose.Schema({
+          userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+          monthlySalary: { type: Number, required: true },
+          dailySalary: { type: Number },
+          expenses: {
+            food: { type: Number, default: 0 },
+            clothing: { type: Number, default: 0 },
+            groceries: { type: Number, default: 0 },
+            loan: { type: Number, default: 0 },
+            emi: { type: Number, default: 0 },
+            others: { type: Number, default: 0 },
+          },
+          month: { type: String, required: true },
+          year: { type: Number, required: true },
+          createdAt: { type: Date, default: Date.now },
+        });
+        
+        const User = mongoose.model('User', userSchema);
+        const Budget = mongoose.model('Budget', budgetSchema);
+        
+        // Authentication Middleware
+        const authMiddleware = async (req, res, next) => {
+          try {
+            const token = req.header('Authorization')?.replace('Bearer ', '');
+            if (!token) throw new Error();
+            
+            const decoded = jwt.verify(token, process.env.JWT_SECRET);
+            req.userId = decoded.userId;
+            next();
+          } catch (error) {
+            res.status(401).json({ error: 'Please authenticate' });
+          }
+        };
+        
+        // Register Route
+        app.post('/api/auth/register', async (req, res) => {
+          try {
+            const { name, email, password, age } = req.body;
+            const hashedPassword = await bcrypt.hash(password, 10);
+            
+            const user = new User({ name, email, password: hashedPassword, age });
+            await user.save();
+            
+            res.status(201).json({ message: 'User registered successfully' });
+          } catch (error) {
+            res.status(400).json({ error: error.message });
+          }
+        });
+        
+        // Login Route
+        app.post('/api/auth/login', async (req, res) => {
+          try {
+            const { email, password } = req.body;
+            const user = await User.findOne({ email });
+            
+            if (!user || !(await bcrypt.compare(password, user.password))) {
+              throw new Error('Invalid credentials');
+            }
+            
+            const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
+            
+            res.json({ 
+              token, 
+              user: { id: user._id, name: user.name, email: user.email } 
+            });
+          } catch (error) {
+            res.status(401).json({ error: error.message });
+          }
+        });
+        
+        // Create Budget Route
+        app.post('/api/budgets', authMiddleware, async (req, res) => {
+          try {
+            const budget = new Budget({ ...req.body, userId: req.userId });
+            await budget.save();
+            res.status(201).json(budget);
+          } catch (error) {
+            res.status(400).json({ error: error.message });
+          }
+        });
+        
+        // Get User Budgets Route
+        app.get('/api/budgets', authMiddleware, async (req, res) => {
+          try {
+            const budgets = await Budget.find({ userId: req.userId }).sort({ createdAt: -1 });
+            res.json(budgets);
+          } catch (error) {
+            res.status(500).json({ error: error.message });
+          }
+        });
+        
+        app.listen(5000, () => console.log('Server running on port 5000'));
+      </code>
+    </example_5_backend_api>
+  </examples>
+
+  <output_requirements>
+    <format>
+      Provide complete, production-ready code organized in the following structure:
+      
+      1. PROJECT SETUP SECTION
+         - Complete folder structure for frontend and backend
+         - All package.json files with dependencies
+         - Configuration files (vite.config.ts, tailwind.config.js, tsconfig.json, etc.)
+         - Environment variable templates
+      
+      2. BACKEND CODE SECTION
+         - Server entry point (server.js or index.js)
+         - Database connection setup
+         - All Mongoose models with complete schemas
+         - All route handlers (auth, budgets, users, analytics)
+         - Middleware (authentication, error handling, validation)
+         - Utility functions (email, file upload, etc.)
+         - Complete, working code with no placeholders
+      
+      3. FRONTEND CODE SECTION
+         - Main App component with routing
+         - All page components (Login, Register, Dashboard, etc.)
+         - All feature components (BudgetForm, Charts, Profile, etc.)
+         - All UI components (Button, Input, Card, Modal, etc.)
+         - Custom hooks (useAuth, useBudget, useToast, etc.)
+         - API service layer with Axios configuration
+         - State management setup
+         - Utility functions and helpers
+         - Complete styling with Tailwind classes
+         - All Framer Motion animations implemented
+      
+      4. INTEGRATION SECTION
+         - API endpoint documentation
+         - Frontend-backend connection instructions
+         - Deployment guide
+         - Database seeding script
+      
+      5. ADDITIONAL FEATURES SECTION
+         - Implementation of all requested additional features
+         - Code for dark mode, export functionality, budget history, etc.
+    </format>
+    
+    <code_quality_standards>
+      - Write TypeScript for frontend with proper type definitions
+      - Use modern ES6+ syntax throughout
+      - Implement proper error handling in all async functions
+      - Add meaningful comments for complex logic only
+      - Follow consistent naming conventions (camelCase for variables, PascalCase for components)
+      - Ensure all components are properly typed
+      - Use environment variables for sensitive data
+      - Implement input validation on both frontend and backend
+      - Add loading states and error boundaries
+      - Optimize bundle size with code splitting and lazy loading
+      - Make all code production-ready with no "TODO" or placeholder comments
+    </code_quality_standards>
+    
+    <animation_requirements>
+      - Page transitions using Framer Motion variants
+      - Stagger animations for list items
+      - Hover and focus states for all interactive elements
+      - Loading spinners with smooth animations
+      - Chart entrance animations
+      - Form field focus animations with scale/color transitions
+      - Modal/dialog slide-in animations
+      - Button ripple or pulse effects
+      - Scroll-triggered animations for sections
+      - Micro-interactions for user feedback (checkmarks, success states)
+    </animation_requirements>
+    
+    <responsive_design_requirements>
+      - Mobile-first approach with breakpoints at 640px, 768px, 1024px, 1280px
+      - Flexible grid layouts using CSS Grid and Flexbox
+      - Responsive typography scale
+      - Touch-friendly button sizes (minimum 44px)
+      - Collapsible sidebar for mobile
+      - Responsive charts that adapt to container size
+      - Stack forms vertically on mobile, grid on desktop
+      - Responsive navigation (hamburger menu on mobile)
+      - Optimized images and assets for different screen sizes
+    </responsive_design_requirements>
+    
+    <performance_requirements>
+      - Code splitting for route-based lazy loading
+      - Memoization of expensive calculations
+      - Debounced input handlers
+      - Optimized re-renders using React.memo where appropriate
+      - Efficient state updates (batch updates when possible)
+      - Image optimization and lazy loading
+      - API request caching
+      - Minified production builds
+    </performance_requirements>
+    
+    <security_requirements>
+      - JWT token with httpOnly cookies or secure localStorage
+      - Password hashing with bcrypt (minimum 10 rounds)
+      - Input sanitization to prevent XSS attacks
+      - CORS configuration with specific origins
+      - Rate limiting on authentication endpoints
+      - SQL/NoSQL injection prevention through parameterized queries
+      - Helmet.js for security headers
+      - Environment variables for secrets
+      - Validation on both client and server side
+    </security_requirements>
+  </output_requirements>
+
+  <constraints>
+    <mandatory_constraints>
+      - MUST provide complete, working code for ALL components
+      - MUST include all dependencies in package.json files
+      - MUST implement responsive design for all screen sizes
+      - MUST include authentication with both email/password and Google OAuth
+      - MUST create functional pie chart and bar/line chart visualizations
+      - MUST implement smooth animations throughout the application
+      - NO placeholder code or TODO comments allowed
+      - NO incomplete functions or missing implementations
+    </mandatory_constraints>
+    
+    <optimization_directives>
+      - Maximize the use of Claude Sonnet 4's 64K output window by providing comprehensive code
+      - Organize code logically with clear section headers for easy navigation
+      - Include inline documentation for complex algorithms
+      - Provide complete file contents, not just snippets
+      - Ensure every feature mentioned is fully implemented
+      - Add value-adding features beyond the basic requirements
+      - Make the application production-ready with proper error handling
+    </optimization_directives>
+    
+    <quality_assurance>
+      Before providing the output, mentally verify:
+      - All authentication flows are complete (register, login, logout, OAuth)
+      - All form validations are implemented on both frontend and backend
+      - All database operations have proper error handling
+      - All API endpoints are protected with authentication middleware
+      - All UI components are responsive and animated
+      - All charts render correctly with real data
+      - All navigation flows work correctly
+      - Code follows consistent style and conventions
+      - No missing imports or undefined variables
+      - Environment variables are properly documented
+    </quality_assurance>
+  </constraints>
+
+  <claude_sonnet_optimizations>
+    - Leverage high-throughput processing by providing extensive code in a single response
+    - Use clear section demarcation for easy parsing of large outputs
+    - Optimize for speed by being explicit about requirements upfront
+    - Provide complete implementations to maximize the 64K output capacity
+    - Structure output for efficient token usage with minimal repetition
+    - Use concise but complete code examples without excessive comments
+    - Ensure all code is immediately usable without requiring modifications
+  </claude_sonnet_optimizations>
+</prompt>
+```
